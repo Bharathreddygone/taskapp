@@ -1,0 +1,20 @@
+[
+  {
+    "id": "2a3383e21f88f0592e4ad0d6",
+    "title": "Plan the first sprint",
+    "notes": "Pick the first three things that would make this app useful every day.",
+    "due": "2026-04-29",
+    "priority": "high",
+    "done": false,
+    "createdAt": "2026-04-28T17:23:02Z"
+  },
+  {
+    "id": "d9c8a0da7cec907ce9b45738",
+    "title": "Try the filters and search",
+    "notes": "",
+    "due": "",
+    "priority": "normal",
+    "done": false,
+    "createdAt": "2026-04-28T17:23:02Z"
+  }
+]

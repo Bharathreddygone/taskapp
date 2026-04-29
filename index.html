@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Task Manager</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="sidebar" aria-label="Task overview">
+        <div>
+          <p class="eyebrow">Workspace</p>
+          <h1>Tasks</h1>
+        </div>
+
+        <div class="stats-grid" aria-label="Task statistics">
+          <div class="stat">
+            <span id="totalCount">0</span>
+            <small>Total</small>
+          </div>
+          <div class="stat">
+            <span id="openCount">0</span>
+            <small>Open</small>
+          </div>
+          <div class="stat">
+            <span id="doneCount">0</span>
+            <small>Done</small>
+          </div>
+          <div class="stat">
+            <span id="dueSoonCount">0</span>
+            <small>Due soon</small>
+          </div>
+        </div>
+
+        <form class="task-form" id="taskForm">
+          <label for="taskTitle">Task</label>
+          <input
+            id="taskTitle"
+            name="title"
+            type="text"
+            autocomplete="off"
+            maxlength="90"
+            placeholder="Capture a task"
+            required
+          />
+
+          <div class="form-row">
+            <div>
+              <label for="taskDue">Due</label>
+              <input id="taskDue" name="due" type="date" />
+            </div>
+            <div>
+              <label for="taskPriority">Priority</label>
+              <select id="taskPriority" name="priority">
+                <option value="normal">Normal</option>
+                <option value="high">High</option>
+                <option value="low">Low</option>
+              </select>
+            </div>
+          </div>
+
+          <label for="taskNotes">Notes</label>
+          <textarea
+            id="taskNotes"
+            name="notes"
+            rows="4"
+            maxlength="240"
+            placeholder="Add useful context"
+          ></textarea>
+
+          <button class="primary-action" type="submit">
+            <span aria-hidden="true">+</span>
+            Add task
+          </button>
+        </form>
+      </section>
+
+      <section class="workspace" aria-label="Task list">
+        <header class="topbar">
+          <div class="search-wrap">
+            <span aria-hidden="true">/</span>
+            <input id="searchInput" type="search" placeholder="Search tasks" />
+          </div>
+
+          <div class="view-controls" aria-label="Filter tasks">
+            <button class="filter is-active" type="button" data-filter="all">All</button>
+            <button class="filter" type="button" data-filter="open">Open</button>
+            <button class="filter" type="button" data-filter="done">Done</button>
+          </div>
+        </header>
+
+        <div class="toolbar">
+          <div>
+            <p class="eyebrow">Today</p>
+            <h2 id="listHeading">All tasks</h2>
+          </div>
+          <button class="ghost-action" type="button" id="clearDone">Clear done</button>
+        </div>
+
+        <ol class="task-list" id="taskList" aria-live="polite"></ol>
+
+        <div class="empty-state" id="emptyState" hidden>
+          <div class="empty-visual" aria-hidden="true">
+            <span></span>
+            <span></span>
+            <span></span>
+          </div>
+          <h3>No tasks here</h3>
+          <p>Use the form to add one, or adjust the filters.</p>
+        </div>
+      </section>
+    </main>
+
+    <template id="taskTemplate">
+      <li class="task-item">
+        <label class="check-control">
+          <input type="checkbox" />
+          <span></span>
+        </label>
+
+        <div class="task-content">
+          <div class="task-title-row">
+            <h3></h3>
+            <span class="priority-pill"></span>
+          </div>
+          <p class="task-notes"></p>
+          <div class="task-meta">
+            <span class="due-label"></span>
+            <span class="created-label"></span>
+          </div>
+        </div>
+
+        <button class="icon-action delete-task" type="button" aria-label="Delete task">x</button>
+      </li>
+    </template>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
